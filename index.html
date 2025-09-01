@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport"/>
+<title>مدیریت باشگاه والیبال</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="./manifest.json" rel="manifest"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<link href="icons/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="#0ea5e9" name="theme-color"/>
+
+<link href="styles/main.css" rel="stylesheet"/></head>
+<body class="mobile-active sports-bg">
+<div class="wrap">
+<main>
+<div id="view-root">
+<section id="view-home">
+<header id="appHeader">
+<img alt="لوگو" id="appLogo" src="./icons/logo.png"/>
+<span id="appTitle">مدیریت باشگاه والیبال</span>
+</header>
+<div class="grid">
+<div class="card">
+<div class="access-grid">
+<button class="btn primary" id="playersBtnAccess"><svg height="48" viewbox="0 0 24 24" width="48"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="var(--icon-stroke)" stroke-width="2"></path><circle cx="8.5" cy="7" fill="none" r="4" stroke="var(--icon-stroke)" stroke-width="2"></circle></svg>بازیکنان</button>
+<button class="btn primary" id="coachesBtnAccess"><svg height="48" viewbox="0 0 24 24" width="48"><path d="M12 3v18m-9-9h18" fill="none" stroke="var(--icon-stroke)" stroke-width="2"></path></svg>مربیان</button>
+<button class="btn primary" id="healthBtnAccess"><svg height="48" viewbox="0 0 24 24" width="48"><path d="M12 2c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="none" stroke="var(--icon-stroke)" stroke-width="2"></path></svg>سلامت</button>
+<button class="btn primary" id="paymentsBtnAccess"><svg height="48" viewbox="0 0 24 24" width="48"><path d="M2 3h20v18H2V3z" fill="none" stroke="var(--icon-stroke)" stroke-width="2"></path><path d="M12 12h6" fill="none" stroke="var(--icon-stroke)" stroke-width="2"></path></svg>مدیریت شهریه</button>
+<button class="btn primary" id="sessionsBtnAccess"><svg height="48" viewbox="0 0 24 24" width="48"><path d="M8 2v4M16 2v4M3 10h18" fill="none" stroke="var(--icon-stroke)" stroke-width="2"></path><rect fill="none" height="14" rx="2" stroke="var(--icon-stroke)" stroke-width="2" width="18" x="3" y="6"></rect></svg>جلسات</button>
+<button class="btn primary" id="insuranceBtnAccess"><svg height="48" viewbox="0 0 24 24" width="48"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="var(--icon-stroke)" stroke-width="2"></path></svg>مدیریت بیمه‌ها</button>
+</div>
+</div>
+<div class="card">
+<div class="section-title">
+<h3>آخرین بازیکنان</h3>
+<button class="btn primary" id="addPlayerBtn">بازیکن جدید</button>
+</div>
+<div class="players-preview" id="playersPreview"></div>
+<div style="margin-top: 12px; text-align: center;">
+<button class="btn" id="showAllPlayersBtn">همه بازیکنان</button>
+</div>
+</div>
+<div class="card">
+<div class="section-title">
+<h3>آخرین جلسات</h3>
+<button class="btn primary" id="addSessionFromHomeBtn">جلسه جدید</button>
+</div>
+<div class="sessions-preview" id="sessionsPreview"></div>
+<div style="margin-top: 12px; text-align: center;">
+<button class="btn" id="showAllSessionsBtn">همه جلسات</button>
+</div>
+</div>
+<div class="card">
+<div class="section-title">
+<h3>آخرین پرداخت‌ها</h3>
+</div>
+<div class="payments-preview" id="paymentsPreview"></div>
+<div style="margin-top: 12px; text-align: center;">
+<button class="btn" id="showAllPaymentsBtn">همه پرداخت‌ها</button>
+</div>
+</div>
+<div class="card" style="border-left: 4px solid var(--danger);">
+<div class="section-title">
+<h3>بیمه‌های منقضی</h3>
+</div>
+<div class="expired-insurances" id="expiredInsurances"></div>
+<div style="margin-top: 12px; text-align: center;">
+<button class="btn danger" id="showAllInsurancesBtn">مدیریت بیمه‌ها</button>
+</div>
+</div>
+</div>
+<div class="card" style="margin-top: 16px;">
+<div class="section-title">
+<h3>پیشرفت کلی باشگاه</h3>
+</div>
+<div class="stats" id="statsContainer"></div>
+</div>
+</section>
+<section class="hide" id="view-players">
+<div class="view-header">
+<h3>بازیکنان</h3>
+<button class="back-btn" id="backPlayers"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div class="topbar">
+<div>
+<input class="search" id="playersSearch" placeholder="جستجوی سریع..."/>
+<select class="input" id="filterCategory"><option value="">همه رده‌ها</option></select>
+<select class="input" id="filterInsurance"><option value="">همه بیمه‌ها</option><option value="expired">بیمه منقضی</option></select>
+<select class="input" id="sortPlayers"><option value="new">جدیدترین</option><option value="score">امتیاز</option><option value="name">نام</option></select>
+</div>
+<div style="display: flex; gap: 8px;">
+<button class="btn primary" id="openAddPlayerFromList">بازیکن جدید</button>
+<button class="btn" id="exportPlayersBtn">خروجی</button>
+</div>
+</div>
+<div class="full-list" id="playersList"></div>
+</div>
+</section>
+<section class="hide" id="view-coaches">
+<div class="view-header">
+<h3>مربیان</h3>
+<button class="back-btn" id="backCoaches"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div class="topbar">
+<button class="btn primary" id="addCoachBtn">مربی جدید</button>
+</div>
+<div class="full-list" id="coachesList"></div>
+</div>
+</section>
+<section class="hide" id="view-sessions">
+<div class="view-header">
+<h3>مدیریت جلسات</h3>
+<button class="back-btn" id="backSessions"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div class="topbar">
+<div>
+<input class="input" id="sessionTitle" placeholder="عنوان جلسه (اختیاری)"/>
+<input class="input jalali-input" id="sessionDate" placeholder="تاریخ جلسه (YYYY/MM/DD)" style="text-align: center;"/>
+<select class="input" id="sessionCategory"><option value="">همه رده‌ها</option></select>
+<select class="input" id="sessionCoach"><option value="">بدون مربی</option></select>
+<button class="btn primary" id="createSessionBtn">ایجاد جلسه</button>
+</div>
+</div>
+<div class="full-list" id="sessionsList"></div>
+</div>
+</section>
+<section class="hide" id="view-payments">
+<div class="view-header">
+<h3>مدیریت شهریه</h3>
+<button class="back-btn" id="backPayments"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div style="display: grid; gap: 12px; margin-top: 12px;">
+<input class="input" id="paymentPlayerSearch" placeholder="جستجوی بازیکن..."/>
+<select class="input" id="paymentPlayer"><option value="">انتخاب بازیکن</option></select>
+<div style="display: grid; gap: 8px;">
+<input class="input jalali-input" id="paymentDate" placeholder="تاریخ پرداخت (YYYY/MM/DD)"/>
+<small class="muted">تاریخ پرداخت واقعی</small>
+<div style="display: flex; gap: 8px;">
+<select class="input" id="paymentMonth"></select>
+<select class="input" id="paymentYear"></select>
+</div>
+<small class="muted">ماه و سال دوره مالی شهریه</small>
+<input class="input" id="paymentAmount" placeholder="مبلغ (تومان)" type="text"/>
+<select class="input" id="paymentType"><option value="">نوع پرداخت</option><option>نقد</option><option>رسید</option><option>کارت به کارت</option></select>
+</div>
+<button class="btn primary" id="addPaymentBtn">ثبت پرداخت</button>
+</div>
+<hr style="margin: 12px 0;"/>
+<div style="display: flex; gap: 8px;">
+<button class="btn warning" id="showDebtorsBtn">نمایش بدهکاران آخرین دوره</button>
+<button class="btn" id="reportPaymentsBtn">گزارش پرداخت</button>
+</div>
+<div class="full-list" id="paymentList"></div>
+</div>
+</section>
+<section class="hide" id="view-insurance">
+<div class="view-header">
+<h3>مدیریت بیمه‌ها</h3>
+<button class="back-btn" id="backInsurance"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div class="topbar">
+<div>
+<select class="input" id="insuranceCategoryFilter"><option value="">همه رده‌ها</option></select>
+<select class="input" id="insuranceStatusFilter"><option value="">همه وضعیت‌ها</option><option value="active">فعال</option><option value="expired">منقضی</option><option value="none">بدون بیمه</option></select>
+</div>
+</div>
+<div class="full-list" id="insuranceList"></div>
+</div>
+</section>
+<section class="hide" id="view-health">
+<div class="view-header">
+<h3>سلامت بازیکنان</h3>
+<button class="back-btn" id="backHealth"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div class="topbar">
+<div>
+<input class="search" id="healthSearch" placeholder="جستجوی بازیکن..."/>
+<select class="input" id="healthBmiFilter"><option value="">همه وضعیت BMI</option><option value="کم وزن">کم وزن</option><option value="سالم">سالم</option><option value="اضافه وزن">اضافه وزن</option><option value="چاق">چاق</option></select>
+</div>
+</div>
+<div class="health-grid" id="healthList"></div>
+</div>
+</section>
+<section class="hide" id="view-player-form">
+<div class="view-header">
+<h3 id="playerFormTitle">ثبت بازیکن</h3>
+<button class="back-btn" id="backPlayerForm"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div id="playerFormContent"></div>
+</div>
+</section>
+<section class="hide" id="view-coach-form">
+<div class="view-header">
+<h3 id="coachFormTitle">افزودن مربی</h3>
+<button class="back-btn" id="backCoachForm"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div id="coachFormContent"></div>
+</div>
+</section>
+<section class="hide" id="view-session-attendance">
+<div class="view-header">
+<h3 id="attendanceTitle">حضور/غیاب</h3>
+<button class="back-btn" id="backAttendance"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div id="attendanceContent"></div>
+</div>
+</section>
+<section class="hide" id="view-note">
+<div class="view-header">
+<h3>یادداشت برای بازیکن</h3>
+<button class="back-btn" id="backNote"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div id="noteContent"></div>
+</div>
+</section>
+<section class="hide" id="view-player-profile">
+<div class="view-header">
+<h3 id="profileTitle">پروفایل بازیکن</h3>
+<button class="back-btn" id="backProfile"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div id="profileContent"></div>
+</div>
+</section>
+<section class="hide" id="view-all-sessions">
+<div class="view-header">
+<h3 id="allSessionsTitle">همه جلسات</h3>
+<button class="back-btn" id="backAllSessions"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div id="allSessionsContent"></div>
+</div>
+</section>
+<section class="hide" id="view-all-payments">
+<div class="view-header">
+<h3 id="allPaymentsTitle">همه پرداخت‌ها</h3>
+<button class="back-btn" id="backAllPayments"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div id="allPaymentsContent"></div>
+</div>
+</section>
+<section class="hide" id="view-debtors">
+<div class="view-header">
+<h3>بدهکاران دوره</h3>
+<button class="back-btn" id="backDebtors"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div id="debtorsContent"></div>
+</div>
+</section>
+<section class="hide" id="view-payment-report">
+<div class="view-header">
+<h3>گزارش پرداخت‌ها</h3>
+<button class="back-btn" id="backPaymentReport"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div id="paymentReportContent"></div>
+</div>
+</section>
+<section class="hide" id="view-players-export">
+<div class="view-header">
+<h3>خروجی بازیکنان</h3>
+<button class="back-btn" id="backPlayersExport"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div id="playersExportContent"></div>
+</div>
+</section>
+<section class="hide" id="view-event-form">
+<div class="view-header">
+<h3 id="eventFormTitle">ثبت رویداد</h3>
+<button class="back-btn" id="backEventForm"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div id="eventFormContent"></div>
+</div>
+</section>
+<section class="hide" id="view-settings">
+<div class="view-header">
+<h3>ویرایش تنظیمات</h3>
+<button class="back-btn" id="backSettings"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div id="settingsContent"></div>
+</div>
+</section>
+<section class="hide" id="view-edit-payment">
+<div class="view-header">
+<h3>ویرایش پرداخت</h3>
+<button class="back-btn" id="backEditPayment"><svg viewbox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</div>
+<div class="card">
+<div id="editPaymentContent"></div>
+</div>
+</section>
+</div>
+</main>
+<div aria-hidden="true" class="jalali-calendar hide" id="jalaliCalendar"></div>
+</div>
+<div class="mobile-menu" id="mobileMenu">
+<button class="menu-icon-btn home" id="homeMenu" title="خانه">
+<svg viewbox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="var(--icon-stroke)" stroke-width="2"></path></svg>
+</button>
+<button class="menu-icon-btn" id="addPlayerMenu" title="عضویت بازیکن">
+<svg viewbox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="var(--icon-stroke)" stroke-width="2"></path><circle cx="8.5" cy="7" fill="none" r="4" stroke="var(--icon-stroke)" stroke-width="2"></circle><path d="M20 8v6M23 11h-6" fill="none" stroke="var(--icon-stroke)" stroke-width="2"></path></svg>
+</button>
+<button class="menu-icon-btn" id="settingsMenu" title="تنظیمات">
+<svg viewbox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-.98l2.11-1.66c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.5A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.50.42l-.37 2.5c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 9.5c-.04.32-.07.65-.07.98 0 .33.03.66.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.31.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.5c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.5c.63-.25 1.17-.59 1.69-.99l2.49 1.01c.22.08.49-.01.61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66z" fill="none" stroke="var(--icon-stroke)" stroke-width="2"></path></svg>
+</button>
+</div>
+
+<script src="sw-register.js"></script>
+<script src="src/main.js" type="module"></script></body>
+</html>

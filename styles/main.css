@@ -1,0 +1,780 @@
+
+  :root {
+  --bg: #F9FAFB; /* همگام با modern */
+  --header-bg: linear-gradient(180deg, rgba(230,247,255,0.5), rgba(179,229,252,0.5));
+  --card: #ffffff;
+  --muted: #6b7785;
+  --accent: #3B82F6; /* آبی پررنگ modern */
+  --accent-2: #34d399;
+  --text: #111827;
+  --text-inverse: #ffffff;
+  --icon-stroke: #374151;
+  --glass: rgba(255,255,255,0.85);
+  --shadow: rgba(20,30,40,0.15);
+  --danger: #dc2626;
+  --warning: #f59e0b;
+  --success: #22c55e;
+  --border-radius: 16px;
+  --base-font-size: 16px;
+  --spacing-small: 8px;
+  --spacing-medium: 12px;
+  --spacing-large: 16px;
+  --thumb-size: 56px;
+  --btn-min-height: 44px;
+  --btn-min-width: 80px;
+  }
+  [data-style="luxury"] {
+    --bg: #111827; /* تیره مشکی/سرمه‌ای */
+    --header-bg: linear-gradient(180deg, rgba(31,42,68,0.5), rgba(20,30,40,0.5));
+    --card: #1E293B;
+    --muted: #a0aec0;
+    --accent: #FACC15; /* طلایی */
+    --accent-2: #0EA5E9; /* فیروزه‌ای تیره */
+    --text: #e2e8f0;
+    --text-inverse: #1f2a44;
+    --icon-stroke: #e2e8f0;
+    --glass: rgba(44,62,80,0.85);
+    --shadow: rgba(0,0,0,0.3);
+  }
+  [data-style="fun"] {
+    --bg: #F3F4F6; /* طوسی خیلی روشن */
+    --header-bg: linear-gradient(180deg, rgba(230,247,255,0.5), rgba(179,229,252,0.5));
+    --card: #ffffff;
+    --muted: #6b7785;
+    --accent: #8B5CF6; /* بنفش */
+    --accent-2: #06B6D4; /* فیروزه‌ای */
+    --text: #1f2a44;
+    --text-inverse: #ffffff;
+    --icon-stroke: #ffffff;
+    --glass: rgba(255,255,255,0.85);
+    --shadow: rgba(20,30,40,0.15);
+  }
+  [data-style="modern"] {
+    --bg: #F9FAFB; /* خاکستری خیلی روشن */
+    --header-bg: linear-gradient(180deg, rgba(230,247,255,0.5), rgba(179,229,252,0.5));
+    --card: #ffffff;
+    --muted: #6b7785;
+    --accent: #3B82F6; /* آبی پررنگ */
+    --accent-2: #34d399;
+    --text: #111827;
+    --text-inverse: #ffffff;
+    --icon-stroke: #374151;
+    --glass: rgba(255,255,255,0.85);
+    --shadow: rgba(20,30,40,0.15);
+  }
+  * {
+    box-sizing: border-box;
+    font-family: "Vazirmatn", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    background-size: cover, 100px 100px;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 8px;
+    padding-bottom: 80px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--header-bg);
+    height: 120px;
+    box-shadow: 0 4px 12px var(--shadow);
+    animation: fadeIn 0.5s ease-in-out; /* انیمیشن ورود */
+  }
+  #appLogo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-right: 20px;
+    box-shadow: 0 2px 6px var(--shadow);
+    object-fit: contain;
+    background: transparent; /* بک‌گراند شفاف برای PNG */
+  }
+  #appTitle {
+    font-size: 24px;
+    font-weight: 700; /* بولدتر برای فونت بهتر */
+    color: var(--text);
+  }
+  .mobile-menu {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    gap: 8px;
+    background: var(--glass);
+    backdrop-filter: blur(10px); /* بلور مدرن */
+    padding: 8px;
+    box-shadow: 0 -8px 24px var(--shadow);
+    justify-content: space-around;
+    z-index: 1000;
+    height: 70px;
+  }
+  .menu-icon-btn {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: var(--text-inverse);
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 2px 6px var(--shadow);
+    border: none;
+  }
+  .menu-icon-btn.home {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+    transform: translateY(-5px);
+  }
+  .menu-icon-btn:hover, .menu-icon-btn:active {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 4px 12px rgba(14,165,233,0.4);
+  }
+  .menu-icon-btn svg {
+    width: 32px; /* بزرگ‌تر کردن آیکون‌ها */
+    height: 32px;
+    stroke: var(--icon-stroke);
+  }
+  .btn {
+  background: var(--card);
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: var(--spacing-small) var(--spacing-medium); /* استفاده از متغیرهای نسبی */
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: calc(var(--base-font-size) * 0.875); /* 14px با --base-font-size: 16px */
+  min-height: var(--btn-min-height); /* 44px پیش‌فرض */
+  min-width: var(--btn-min-width); /* 80px پیش‌فرض */
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column; /* برای متن زیر آیکن */
+  align-items: center;
+  gap: var(--spacing-small); /* فاصله بین آیکن و متن */
+  color: var(--text);
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+  }
+  .btn:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow);
+  }
+  .btn.primary {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: var(--text-inverse);
+    border: none;
+  }
+  .btn.primary:hover {
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  }
+  .btn.danger {
+    background: linear-gradient(90deg, var(--danger), #ef4444);
+    color: var(--text-inverse);
+  }
+  .btn.danger:hover {
+    background: linear-gradient(90deg, #ef4444, var(--danger));
+  }
+  .btn.warning {
+    background: linear-gradient(90deg, var(--warning), #fbbf24);
+    color: var(--text-inverse);
+  }
+  .btn.warning:hover {
+    background: linear-gradient(90deg, #fbbf24, var(--warning));
+  }
+  .btn.small {
+  padding: calc(var(--spacing-small) * 0.75) calc(var(--spacing-medium) * 0.75);
+  font-size: calc(var(--base-font-size) * 0.8125);
+  min-height: calc(var(--btn-min-height) * 0.8);
+  min-width: calc(var(--btn-min-width) * 0.8);
+  }
+  .card, .box {
+  padding: var(--spacing-medium);
+  gap: var(--spacing-small);
+  background: var(--glass);
+  border-radius: var(--border-radius);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .access-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* دو ستون */
+    gap: 12px;
+  }
+  .access-grid .btn {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* مربعی */
+    justify-content: center;
+    text-align: center;
+    padding: 20px; /* بزرگ‌تر کردن */
+    font-size: 16px;
+    box-shadow: 0 4px 12px var(--shadow); /* سایه بیشتر برای جذابیت */
+  }
+  .access-grid .btn svg {
+    width: 48px; /* بزرگ‌تر کردن آیکن دکمه‌های دسترسی */
+    height: 48px;
+  }
+  .card {
+    background: var(--glass);
+    backdrop-filter: blur(5px); /* بلور برای کارت‌ها */
+    padding: 16px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 24px var(--shadow);
+    transition: transform 0.3s ease-in-out;
+  }
+  .card:hover {
+    transform: translateY(-4px); /* انیمیشن هاور */
+  }
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .players-preview, .full-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .player-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(0,0,0,0.04);
+    background: var(--glass);
+    transition: background 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .player-row:hover {
+    background: rgba(14,165,233,0.1);
+    transform: translateY(-2px);
+  }
+  .player-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--bg);
+    flex: 0 0 56px;
+    box-shadow: 0 2px 4px var(--shadow); /* سایه برای عکس‌ها */
+    aspect-ratio: 1/1;
+  }
+  .player-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .meta strong {
+    display: block;
+    font-size: 16px;
+  }
+  .meta small {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .badge {
+    background: var(--accent);
+    color: var(--text-inverse);
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .badge.warning {
+    background: var(--warning);
+  }
+  .badge.danger {
+    background: var(--danger);
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .search, .input, input[type='text'], input[type='number'], select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.06);
+    background: var(--glass);
+    font-size: 14px;
+    color: var(--text);
+  }
+  .jalali-input {
+    cursor: pointer;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+  .hide {
+    display: none;
+  }
+  .jalali-calendar {
+    position: absolute;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 10px 30px var(--shadow);
+    z-index: 1200;
+    direction: ltr;
+    animation: fadeIn 0.3s ease;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 36px);
+    gap: 8px;
+  }
+  .cal-day {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .cal-day:hover {
+    background: rgba(14,165,233,0.2);
+  }
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-weight: 600;
+    direction: rtl;
+  }
+  .cal-year-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 6px;
+    background: var(--glass);
+    border: 1px solid rgba(0,0,0,0.1);
+    cursor: pointer;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+    text-align: center;
+  }
+  .stat-item {
+    flex: 1;
+    background: var(--glass);
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px var(--shadow);
+    min-width: 120px;
+    transition: transform 0.3s;
+  }
+  .stat-item:hover {
+    transform: scale(1.05); /* انیمیشن برای آمار */
+  }
+  .stat-item strong {
+    display: block;
+    font-size: 24px;
+  }
+  .stat-item small {
+    color: var(--muted);
+  }
+  .score-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--accent-2);
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .topbar > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .view-more {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+    margin-top: 8px;
+    display: inline-block;
+  }
+  .mobile-search {
+    display: none;
+  }
+  .note-btn {
+    width: 32px;
+    height: 32px;
+    background: var(--glass);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .note-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--icon-stroke);
+  }
+  .note-btn.has-note {
+    background: var(--warning);
+    color: var(--text-inverse);
+  }
+  .settings-section {
+    margin-top: 20px;
+    text-align: center;
+  }
+  .settings-btn {
+    margin: 0 4px;
+  }
+  .profile-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .players-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .players-preview {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  overflow-x: auto; /* اسکرول افقی */
+  overflow-y: hidden; /* جلوگیری از اسکرول عمودی */
+  height: 80px; /* ارتفاع ثابت برای کنترل اسکرول */
+  padding-bottom: 10px; /* فاصله از پایین */
+  align-items: center; /* تراز کردن عمودی */
+  white-space: nowrap; /* جلوگیری از شکستن به خط بعدی */
+  }
+  .players-preview .player-row {
+  flex: 0 0 calc(25% - 10px); /* عرض هر بازیکن برای نمایش 4 تا */
+  min-width: calc(25% - 10px);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: inline-flex; /* اطمینان از چیدمان افقی */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  }
+  .players-preview .player-row .meta {
+    display: none;
+  }
+  .players-preview .player-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e2e8f0; /* بک‌گراند خاکستری برای وقتی عکس نیست */
+  flex: 0 0 56px;
+  aspect-ratio: 1/1; /* اطمینان از دایره بودن */
+  border: 3px solid transparent; /* حاشیه شفاف برای گرادینت */
+  background-image: linear-gradient(to right, #ff0000, #ff4d4d, #d62976); /* گرادینت اینستاگرامی */
+  background-origin: border-box;
+  background-clip: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  }
+  .players-preview .player-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* اطمینان از پر شدن دایره بدون تغییر شکل */
+  border-radius: 50%; /* دایره‌ای کردن تصویر */
+  border: 2px solid #fff; /* حاشیه سفید کوچک برای جداسازی از گرادینت */
+ }
+ .players-preview .player-thumb svg {
+  width: 100%; /* SVG دقیقاً اندازه .player-thumb */
+  height: 100%;
+  border-radius: 50%; /* دایره‌ای کردن SVG */
+  border: 2px solid #fff; /* حاشیه سفید برای هماهنگی با تصاویر */
+ }
+  .back-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--text);
+    position: absolute;
+    top: -20px;
+    right: 10px;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--card);
+    box-shadow: 0 2px 4px var(--shadow);
+  }
+  .back-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--icon-stroke);
+  }
+  @media (max-width: 768px) {
+    .wrap { padding: 12px; padding-bottom: 80px; }
+    .grid { grid-template-columns: 1fr; }
+    .mobile-menu { display: flex; }
+    .form-row { grid-template-columns: 1fr; }
+    .cal-grid { grid-template-columns: repeat(7, 32px); }
+    .cal-day { width: 32px; height: 32px; font-size: 13px; }
+    .player-row { flex-wrap: wrap; }
+    .player-row > div:last-child { flex-basis: 100%; display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+    .topbar { flex-direction: column; align-items: stretch; }
+    .topbar > div { width: 100%; }
+    .profile-actions { grid-template-columns: repeat(2, 1fr); }
+    .players-preview { display: flex; flex-direction: row; gap: 10px; overflow-x: auto; }
+    .sessions-preview, .payments-preview, .expired-insurances { display: flex; flex-direction: column; gap: 10px; }
+    .topbar div in #view-sessions { flex-direction: column; }
+    .topbar div in #view-sessions input, select, button { width: 100%; }
+    .card { margin-bottom: 16px; }
+    .players-preview .meta { margin-top: 8px; font-size: 12px; }
+    .players-preview .player-row { padding: 8px; }
+    .health-grid { grid-template-columns: 1fr; }
+    .access-grid .btn svg { width: 48px; height: 48px; } /* بزرگ‌تر در موبایل */
+    .access-grid .btn { font-size: 14px; padding: 16px; }
+    .players-preview .player-row { flex: 0 0 calc(25% - 10px); min-width: calc(25% - 10px); }
+  }
+  @media (max-width: 480px) {
+    .access-grid { grid-template-columns: repeat(2, 1fr); } /* نگه داشتن دو ستون حتی در کوچک، برای جلوگیری از ریختن */
+    .menu-icon-btn svg { width: 28px; height: 28px; } /* تنظیم برای کوچک‌ترها */
+    .players-preview .player-row { flex: 0 0 calc(25% - 10px); min-width: calc(25% - 10px); }
+  }
+  @media (max-width: 360px) {
+  :root {
+    --base-font-size: 13px; /* فونت کوچکتر */
+    --thumb-size: 40px; /* دایره‌های کوچکتر */
+    --spacing-small: 6px;
+    --spacing-medium: 8px;
+    --shadow: rgba(20,30,40,0.1); /* سایه سبک‌تر */
+    --glass: rgba(255,255,255,0.7); /* بلور کمتر */
+    --btn-min-height: 36px; /* دکمه‌های کوچکتر اما قابل‌کلیک */
+    --btn-min-width: 60px; /* عرض کوچکتر */
+  }
+  .access-grid {
+    grid-template-columns: repeat(2, 1fr); /* حفظ دو ستون */
+    gap: var(--spacing-small); /* فاصله کمتر */
+  }
+  .grid, .health-grid, .players-grid {
+    grid-template-columns: 1fr; /* بقیه gridها تک ستون */
+  }
+  .btn {
+    font-size: calc(var(--base-font-size) * 0.85); /* 11px حدوداً */
+    min-height: var(--btn-min-height);
+    min-width: var(--btn-min-width);
+    padding: calc(var(--spacing-small) * 0.75) var(--spacing-small);
+  }
+  .btn.small {
+    font-size: calc(var(--base-font-size) * 0.77); /* 10px حدوداً */
+    min-height: 32px;
+    min-width: 50px;
+  }
+  .menu-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .menu-icon-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+  .player-thumb, .thumb {
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  flex: 0 0 var(--thumb-size);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg);
+  aspect-ratio: 1/1;
+  border: 3px solid transparent;
+  background-image: linear-gradient(to right, #ff0000, #ff4d4d, #d62976);
+  background-origin: border-box;
+  background-clip: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  }
+  .players-preview .player-row {
+    flex: 0 0 calc(33.33% - var(--spacing-small)); /* 3 بازیکن */
+    min-width: calc(33.33% - var(--spacing-small));
+  }
+  .jalali-calendar .cal-grid {
+    grid-template-columns: repeat(7, 26px);
+  }
+  .cal-day {
+    width: 26px;
+    height: 26px;
+    font-size: calc(var(--base-font-size) * 0.77); /* 10px */
+  }
+  }
+  body.mobile-active .mobile-menu { display: flex !important; }
+  body.mobile-active .grid { grid-template-columns: 1fr !important; }
+  body.mobile-active .form-row { grid-template-columns: 1fr !important; }
+  body.mobile-active .player-row { flex-direction: column !important; align-items: center !important; text-align: center !important; }
+  body.mobile-active .meta { text-align: center !important; }
+  body.mobile-active .players-preview { display: flex !important; flex-direction: row !important; gap: 10px !important; overflow-x: auto !important; }
+  body.mobile-active .players-preview .player-row { flex: 0 0 auto; flex-direction: column !important; text-align: center !important; }
+  body.mobile-active .topbar { flex-direction: column !important; align-items: stretch !important; }
+  body.mobile-active .topbar > div { width: 100% !important; }
+  body.mobile-active .cal-grid { grid-template-columns: repeat(7, 32px) !important; }
+  body.mobile-active .cal-day { width: 32px !important; height: 32px !important; font-size: 13px !important; }
+  body.mobile-active .sessions-preview, .payments-preview, .expired-insurances { display: flex; flex-direction: column; gap: 10px; }
+  body.mobile-active header { display: flex; }
+  #view-players header, #view-coaches header, #view-sessions header, #view-payments header, #view-insurance header, #view-health header { display: none; }
+  @media print {
+    .no-print { display: none; }
+    .player-row { page-break-inside: avoid; }
+  }
+  /* اضافه برای جذابیت ورزشی */
+  .sports-bg {
+    background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Ccircle cx="50" cy="50" r="20" fill="%230ea5e9" opacity="0.1"/%3E%3C/svg%3E');
+    background-repeat: repeat;
+  }
+  .health-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .health-card {
+    background: var(--glass);
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px var(--shadow);
+  }
+  .health-card .bmi-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #e2e8f0;
+    margin-top: 8px;
+  }
+  .health-card .bmi-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.3s;
+  }
+  .health-card .event-btn {
+    margin-top: 12px;
+  }
+  .event-list {
+    margin-top: 8px;
+  }
+  .event-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+  .event-item .event-text {
+    flex: 1;
+  }
+  .event-item .event-actions {
+    display: flex;
+    gap: 4px;
+  }
+  /* Style for home players preview thumbs */
+  .players-preview .player-row {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+  .players-preview .player-thumb {
+    box-shadow: none;
+  }
+  #scoresContainer {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .action-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .view-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    background: var(--header-bg);
+    box-shadow: 0 4px 12px var(--shadow);
+  }
+  .view-header h3 {
+    margin: 0;
+  }
+  .view-header .back-btn {
+    position: static;
+  }
+  .btn, .menu-icon-btn, .jalali-input, .player-row, .cal-day {
+  touch-action: manipulation; /* حذف تأخیر 300ms */
+}
